@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verificação — Demonstração educativa</title>
+<style>
+  :root{
+    --bg:#0f1621;
+    --card:#ffffff;
+    --ink:#1f2733;
+    --muted:#5b6673;
+    --line:#e3e8ef;
+    --accent:#2f6df6;
+    --ok:#1f9d55;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, #1b2a44 0%, rgba(27,42,68,0) 55%),
+      radial-gradient(1000px 500px at -10% 110%, #16324a 0%, rgba(22,50,74,0) 55%),
+      var(--bg);
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .wrap{width:100%;max-width:440px}
+  .edu-banner{
+    display:flex;gap:10px;align-items:flex-start;
+    background:#fff7e6;border:1px solid #ffd27a;color:#7a5800;
+    border-radius:10px;padding:10px 12px;margin-bottom:14px;
+    font-size:13px;line-height:1.4;
+  }
+  .edu-banner strong{color:#6b4e00}
+  .card{
+    background:var(--card);
+    border-radius:16px;
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+    padding:26px 24px 20px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;margin-bottom:6px;
+  }
+  .logo{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(135deg,var(--accent),#7aa2ff);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;flex:0 0 auto;
+  }
+  .brand h1{font-size:16px;margin:0;font-weight:650;letter-spacing:.2px}
+  .brand span{font-size:12px;color:var(--muted)}
+  .lead{font-size:14px;color:var(--muted);margin:14px 0 18px;line-height:1.5}
+  .check{
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px;
+    display:flex;align-items:center;gap:14px;
+    cursor:pointer;
+    user-select:none;
+    transition:border-color .2s, background .2s;
+  }
+  .check:hover{border-color:#c6d2e2;background:#fafbfe}
+  .check.done{border-color:var(--ok);background:#f2fbf5;cursor:default}
+  .box{
+    width:26px;height:26px;border-radius:7px;flex:0 0 auto;
+    border:2px solid #c6d0dd;display:flex;align-items:center;justify-content:center;
+    transition:all .2s;
+  }
+  .check.done .box{border-color:var(--ok);background:var(--ok)}
+  .box .tick{opacity:0;transform:scale(.4);transition:all .2s}
+  .check.done .box .tick{opacity:1;transform:scale(1)}
+  .spinner{
+    width:20px;height:20px;border-radius:50%;
+    border:2.5px solid #cdd7e5;border-top-color:var(--accent);
+    animation:spin .7s linear infinite;display:none;
+  }
+  .check.loading .spinner{display:block}
+  .check.loading .box{display:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .label{font-size:15px;font-weight:550}
+  .sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .status{
+    margin-top:16px;min-height:20px;font-size:13px;color:var(--muted);
+    text-align:center;
+  }
+  .status a{color:var(--accent);text-decoration:none}
+  .foot{
+    margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:11px;color:#9aa6b4;display:flex;justify-content:space-between;gap:8px;
+  }
+  .bar{height:4px;border-radius:4px;background:var(--line);margin-top:14px;overflow:hidden;display:none}
+  .bar.show{display:block}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s linear}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="edu-banner">
+      <span>⚠️</span>
+      <div><strong>Demonstração educativa.</strong> Esta página é um exercício de front-end. Não executa qualquer verificação real nem recolhe dados. Ao concluir, encaminha para o site público do Jornal de Angola.</div>
+    </div>
+
+    <div class="card">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <h1>Verificação de acesso</h1>
+          <span>Página-interstício (exemplo didático)</span>
+        </div>
+      </div>
+
+      <p class="lead">Confirme que pretende continuar. Marque a caixa abaixo para prosseguir para o destino.</p>
+
+      <div class="check" id="check" role="checkbox" aria-checked="false" tabindex="0">
+        <div class="box"><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <div class="spinner" aria-hidden="true"></div>
+        <div>
+          <div class="label" id="label">Continuar para o site</div>
+          <div class="sub" id="sub">Jornal de Angola · jornaldeangola.ao</div>
+        </div>
+      </div>
+
+      <div class="bar" id="bar"><i id="barFill"></i></div>
+      <div class="status" id="status"></div>
+
+      <div class="foot">
+        <span>Exemplo de interface · sem dados recolhidos</span>
+        <span>PT-AO</span>
+      </div>
+    </div>
+  </div>
+
+<script>
+  var DEST = "https://www.jornaldeangola.ao/";
+  var check = document.getElementById("check");
+  var label = document.getElementById("label");
+  var sub = document.getElementById("sub");
+  var status = document.getElementById("status");
+  var bar = document.getElementById("bar");
+  var barFill = document.getElementById("barFill");
+  var running = false;
+
+  function start(){
+    if(running) return;
+    running = true;
+    check.classList.add("loading");
+    check.setAttribute("aria-checked","mixed");
+    label.textContent = "A preparar o encaminhamento…";
+    sub.textContent = "Um momento, por favor";
+    bar.classList.add("show");
+
+    var p = 0;
+    var t = setInterval(function(){
+      p += 10;
+      barFill.style.width = p + "%";
+      if(p >= 100){
+        clearInterval(t);
+        done();
+      }
+    }, 120);
+  }
+
+  function done(){
+    check.classList.remove("loading");
+    check.classList.add("done");
+    check.setAttribute("aria-checked","true");
+    label.textContent = "Verificação concluída";
+    sub.textContent = "A encaminhar…";
+    status.innerHTML = 'Se não for encaminhado automaticamente, <a href="'+DEST+'" rel="noopener">clique aqui</a>.';
+    setTimeout(function(){
+      window.location.href = DEST;
+    }, 700);
+  }
+
+  check.addEventListener("click", start);
+  check.addEventListener("keydown", function(e){
+    if(e.key === " " || e.key === "Enter"){ e.preventDefault(); start(); }
+  });
+</script>
+</body>
+</html>
